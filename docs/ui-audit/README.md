@@ -4,7 +4,7 @@ Audit of all 11 routes of the portal, as Plant Owner, Inspector and Control Cent
 
 | File | What it is |
 |---|---|
-| [`UI_AUDIT.md`](./UI_AUDIT.md) | The report: 34 findings (5 Critical, 11 High, 17 Medium, 1 Low), fixes, limits |
+| [`UI_AUDIT.md`](./UI_AUDIT.md) | The report: 35 findings (5 Critical, 12 High, 17 Medium, 1 Low), fixes, limits |
 | [`findings.json`](./findings.json) | The same findings as data (id, severity, category, evidence, fix) |
 | [`screens-index.json`](./screens-index.json) | Index of the 138 full-page captures: portal, page, route, device, theme, size, caveats |
 

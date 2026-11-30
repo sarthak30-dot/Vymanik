@@ -7,17 +7,17 @@ Audit of all 11 routes at 1440px and 390px against `main` (1107d18). Evidence: l
 | Severity | Count |
 |---|---|
 | Critical | 5 |
-| High | 11 |
+| High | 12 |
 | Medium | 17 |
 | Low | 1 |
-| **Total** | **34** |
+| **Total** | **35** |
 
 ## Fix these first
 
 1. **A02 — Anomalies renders all 5,194 rows, twice.** Paginate (50/page) or virtualise; render one layout per breakpoint; keep filters/sort server-side.
 2. **A01 — Anomalies table and toolbar are clipped at 1440px.** Give the scroll wrapper width:100% / min-w-0, make the first and last columns sticky, and test at 1280, 1440 and 1920.
 3. **A03 — The same plant shows different numbers on different screens.** One data source per metric; label every % with its denominator ("of panels" vs "of defects"); reconcile the mock fixtures.
-4. **A05 — Secondary text fails WCAG AA everywhere.** Set --muted-foreground to #6B6B6B (5.3:1). Darken ochre text/button to #8A6508 (5.3:1) or use dark text on ochre.
+4. **A05 — Secondary text and the ochre action colour fail WCAG AA.** Set --muted-foreground to #6B6B6B (5.33:1). Use #A26B11 (4.52:1 with white) for ochre text and the default button fill; keep #B97A13 for non-text accents.
 5. **A04 — Status pills on Control Center are nearly invisible.** Use solid pill fills or text at ≥4.5:1; add a leading status dot.
 
 ## Findings
@@ -40,9 +40,9 @@ Dashboard/Services: 41,730 panels, 3,490 critical. Reports: 10,790 panels scanne
 "On Mission" and "Under Review" render as pale text on a pale tint (visually under 2:1, estimated). They carry the only status signal in their rows.  
 *Fix:* Use solid pill fills or text at ≥4.5:1; add a leading status dot.
 
-**A05 · Secondary text fails WCAG AA everywhere** _(Accessibility)_  
---muted-foreground is #9E9E9E: 2.68:1 on white and 2.46:1 on grey-50 (needs 4.5:1). Used for descriptions, labels, table headers, axis ticks and the footer on every screen. Ochre (#B8860B) on white is 3.25:1 for links and the white-on-ochre button label.  
-*Fix:* Set --muted-foreground to #6B6B6B (5.3:1). Darken ochre text/button to #8A6508 (5.3:1) or use dark text on ochre.
+**A05 · Secondary text and the ochre action colour fail WCAG AA** _(Accessibility)_  
+--muted-foreground is #9E9E9E: 2.68:1 on white and 2.46:1 on grey-50 (needs 4.5:1). It styles descriptions, labels, table headers, axis ticks and the footer on every screen. The ochre accent resolves to #B97A13: 3.59:1 as link/text on white, and 3.50:1 for the white label on the default ochre button.  
+*Fix:* Set --muted-foreground to #6B6B6B (5.33:1). Use #A26B11 (4.52:1 with white) for ochre text and the default button fill; keep #B97A13 for non-text accents.
 
 ### High
 
@@ -89,6 +89,10 @@ text-[11px] ×75, text-[10px] ×61, text-[9px] ×5. Includes mobile bottom-nav l
 **B11 · Header overflows at tablet width (820px): every page scrolls sideways** _(Responsive)_  
 At 820px the header (plant picker, five nav links, EN | हि toggle, theme, bell, avatar) needs ~1,067px (992-1,067px depending on role). The page body stays 820px wide, so the layout scrolls horizontally on 12 distinct pages (38 of 46 tablet captures, light and dark). The language toggle wraps onto two lines. No overflow at 390px or 1440px.  
 *Fix:* Switch to the mobile nav below ~1024px (or collapse the nav into a menu); let the plant picker shrink; keep the language toggle on one line.
+
+**B12 · Severity text colours fail AA in dark mode** _(Accessibility)_  
+--critical/--medium/--normal/--resolved have no .dark override (styles.css notes this). On the dark card (#0C121A) they measure 4.15:1, 4.15:1, 4.14:1 and 4.13:1, under the 4.5:1 minimum, in tables, badges and chart text.  
+*Fix:* Add .dark overrides that use the vivid shades for text (>=5.4:1 on the dark card), or lighten the text shades in dark mode.
 
 ### Medium
 

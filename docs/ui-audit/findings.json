@@ -30,9 +30,9 @@
  "A05": {
   "sev": "C",
   "cat": "Accessibility",
-  "title": "Secondary text fails WCAG AA everywhere",
-  "ev": "--muted-foreground is #9E9E9E: 2.68:1 on white and 2.46:1 on grey-50 (needs 4.5:1). Used for descriptions, labels, table headers, axis ticks and the footer on every screen. Ochre (#B8860B) on white is 3.25:1 for links and the white-on-ochre button label.",
-  "fix": "Set --muted-foreground to #6B6B6B (5.3:1). Darken ochre text/button to #8A6508 (5.3:1) or use dark text on ochre."
+  "title": "Secondary text and the ochre action colour fail WCAG AA",
+  "ev": "--muted-foreground is #9E9E9E: 2.68:1 on white and 2.46:1 on grey-50 (needs 4.5:1). It styles descriptions, labels, table headers, axis ticks and the footer on every screen. The ochre accent resolves to #B97A13: 3.59:1 as link/text on white, and 3.50:1 for the white label on the default ochre button.",
+  "fix": "Set --muted-foreground to #6B6B6B (5.33:1). Use #A26B11 (4.52:1 with white) for ochre text and the default button fill; keep #B97A13 for non-text accents."
  },
  "B01": {
   "sev": "H",
@@ -110,6 +110,13 @@
   "title": "Header overflows at tablet width (820px): every page scrolls sideways",
   "ev": "At 820px the header (plant picker, five nav links, EN | \u0939\u093f toggle, theme, bell, avatar) needs ~1,067px (992-1,067px depending on role). The page body stays 820px wide, so the layout scrolls horizontally on 12 distinct pages (38 of 46 tablet captures, light and dark). The language toggle wraps onto two lines. No overflow at 390px or 1440px.",
   "fix": "Switch to the mobile nav below ~1024px (or collapse the nav into a menu); let the plant picker shrink; keep the language toggle on one line."
+ },
+ "B12": {
+  "sev": "H",
+  "cat": "Accessibility",
+  "title": "Severity text colours fail AA in dark mode",
+  "ev": "--critical/--medium/--normal/--resolved have no .dark override (styles.css notes this). On the dark card (#0C121A) they measure 4.15:1, 4.15:1, 4.14:1 and 4.13:1, under the 4.5:1 minimum, in tables, badges and chart text.",
+  "fix": "Add .dark overrides that use the vivid shades for text (>=5.4:1 on the dark card), or lighten the text shades in dark mode."
  },
  "C01": {
   "sev": "M",
