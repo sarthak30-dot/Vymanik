@@ -1,0 +1,240 @@
+{
+ "A01": {
+  "sev": "C",
+  "cat": "Layout",
+  "title": "Anomalies table and toolbar are clipped at 1440px",
+  "ev": "Toolbar and table are cut at ~1017px: the sort control shows as \"ort\", headers read \"DELTA\" / \"CTIONS\", and \u0394T values truncate (\"203.(\"). A gap separates the clipped middle from the right-hand column.",
+  "fix": "Give the scroll wrapper width:100% / min-w-0, make the first and last columns sticky, and test at 1280, 1440 and 1920."
+ },
+ "A02": {
+  "sev": "C",
+  "cat": "Performance",
+  "title": "Anomalies renders all 5,194 rows, twice",
+  "ev": "No pagination or virtualisation: the page is 318,305px tall. rows.map renders the desktop table (anomalies/index.tsx:469) and the mobile card list (:528) in the same DOM.",
+  "fix": "Paginate (50/page) or virtualise; render one layout per breakpoint; keep filters/sort server-side."
+ },
+ "A03": {
+  "sev": "C",
+  "cat": "Data trust",
+  "title": "The same plant shows different numbers on different screens",
+  "ev": "Dashboard/Services: 41,730 panels, 3,490 critical. Reports: 10,790 panels scanned, 781/274/194. Last inspection is 08 Apr 2026 on Dashboard but 31 Mar 2026 on Services/Reports. Dashboard cards show 8.4% / 1.6% / 75.3% (share of panels) beside a donut of 67.2% / 13.0% / 19.8% (share of defects).",
+  "fix": "One data source per metric; label every % with its denominator (\"of panels\" vs \"of defects\"); reconcile the mock fixtures."
+ },
+ "A04": {
+  "sev": "C",
+  "cat": "Accessibility",
+  "title": "Status pills on Control Center are nearly invisible",
+  "ev": "\"On Mission\" and \"Under Review\" render as pale text on a pale tint (visually under 2:1, estimated). They carry the only status signal in their rows.",
+  "fix": "Use solid pill fills or text at \u22654.5:1; add a leading status dot."
+ },
+ "A05": {
+  "sev": "C",
+  "cat": "Accessibility",
+  "title": "Secondary text fails WCAG AA everywhere",
+  "ev": "--muted-foreground is #9E9E9E: 2.68:1 on white and 2.46:1 on grey-50 (needs 4.5:1). Used for descriptions, labels, table headers, axis ticks and the footer on every screen. Ochre (#B8860B) on white is 3.25:1 for links and the white-on-ochre button label.",
+  "fix": "Set --muted-foreground to #6B6B6B (5.3:1). Darken ochre text/button to #8A6508 (5.3:1) or use dark text on ochre."
+ },
+ "B01": {
+  "sev": "H",
+  "cat": "Colour",
+  "title": "Bar charts reuse severity colours as decoration",
+  "ev": "Block-wise and Defect-wise charts colour bars red, orange, yellow, green, cyan, purple and blue. Red/orange/yellow mean Critical/Medium/Normal everywhere else, so a red bar reads as \"critical\" when it is just a block.",
+  "fix": "Use one neutral colour for category bars, or stack by severity using the severity tokens."
+ },
+ "B02": {
+  "sev": "H",
+  "cat": "Colour",
+  "title": "\"Normal\" is three different colours",
+  "ev": "Olive text/stripe on dashboard cards (#847700), green in the donut and bars, yellow (#FFE600) on the map legend. Health scores of 90%+ are also olive.",
+  "fix": "Pick one hue per severity and use it in chart, map, table and card; reserve green for Resolved."
+ },
+ "B03": {
+  "sev": "H",
+  "cat": "Charts",
+  "title": "Inspection History plots one point on empty axes",
+  "ev": "A 1,200px-wide chart with three dots at a single date (31 March) and an empty 0-800 grid.",
+  "fix": "With <2 inspections show a stat summary and a \"next inspection\" prompt instead of a chart."
+ },
+ "B04": {
+  "sev": "H",
+  "cat": "Onboarding",
+  "title": "Guided tour opens automatically over the dashboard",
+  "ev": "A modal tour with a dimmed backdrop appears on first load, covering the health gauge and, on mobile, the hero card. The first screen a client sees is a blocked one.",
+  "fix": "Offer the tour as a dismissible banner or a \"Take the tour\" button (already exists); never auto-dim."
+ },
+ "B05": {
+  "sev": "H",
+  "cat": "Map",
+  "title": "Map degrades to a blank canvas; mobile controls collide",
+  "ev": "Without a Mapbox token the canvas is empty apart from an error banner. At 390px the legend is clipped at the right edge and overlapped by the elevation/pitch panel, which takes ~40% of the viewport.",
+  "fix": "Provide a non-Mapbox fallback (flat grid of panels); collapse camera controls into a single button on mobile; keep the legend inside the safe area."
+ },
+ "B06": {
+  "sev": "H",
+  "cat": "Responsive",
+  "title": "Control Center header collapses on mobile",
+  "ev": "\"Plant Fleet \u2014 1 Sites \u00b7 41,730 Panels\" is squeezed into a ~60px column by three action buttons; \"Add Plant\" is clipped at the screen edge. The Client Accounts description runs under its button.",
+  "fix": "Stack the header: title and description first, actions in a wrapping row below at <640px."
+ },
+ "B07": {
+  "sev": "H",
+  "cat": "Content",
+  "title": "Infrastructure jargon in the client-facing Inspector Portal",
+  "ev": "\"Storage \u2014 Cloudflare R2\", \"Database \u2014 Cloudflare D1\", \"Compute \u2014 Fly.io (8 vCPU / 32 GB)\" and \"logins are managed in Supabase Auth\". The Supabase line also contradicts the Cloudflare D1 card.",
+  "fix": "Remove vendor names and specs from product UI; show plain stage names and a progress state."
+ },
+ "B08": {
+  "sev": "H",
+  "cat": "Flows",
+  "title": "Compare Two Inspections compares an inspection with itself",
+  "ev": "With one inspection on record, From and To both default to 31 March 2026 and Compare is enabled.",
+  "fix": "Disable Compare (with a hint) until two distinct inspections exist."
+ },
+ "B09": {
+  "sev": "H",
+  "cat": "Components",
+  "title": "Native selects and a US-format date input",
+  "ev": "Map filters, Reports compare, and the Inspector forms use OS-native <select> elements, unlike the styled plant picker and block filter. The date input shows mm/dd/yyyy for an Indian audience.",
+  "fix": "Use the shadcn Select and a date picker that formats as DD MMM YYYY."
+ },
+ "B10": {
+  "sev": "H",
+  "cat": "Typography",
+  "title": "141 uses of 9-11px text",
+  "ev": "text-[11px] \u00d775, text-[10px] \u00d761, text-[9px] \u00d75. Includes mobile bottom-nav labels, severity chips and axis ticks, most in the low-contrast grey.",
+  "fix": "Set a 12px floor; give tokens (text-2xs = 12px) instead of arbitrary values."
+ },
+ "B11": {
+  "sev": "H",
+  "cat": "Responsive",
+  "title": "Header overflows at tablet width (820px): every page scrolls sideways",
+  "ev": "At 820px the header (plant picker, five nav links, EN | \u0939\u093f toggle, theme, bell, avatar) needs ~1,067px (992-1,067px depending on role). The page body stays 820px wide, so the layout scrolls horizontally on 12 distinct pages (38 of 46 tablet captures, light and dark). The language toggle wraps onto two lines. No overflow at 390px or 1440px.",
+  "fix": "Switch to the mobile nav below ~1024px (or collapse the nav into a menu); let the plant picker shrink; keep the language toggle on one line."
+ },
+ "C01": {
+  "sev": "M",
+  "cat": "Consistency",
+  "title": "Number formats vary",
+  "ev": "3,490 vs 3490 (Control Center), 1249 (Services), \"5194 anomalies\", health \"90\" without a % on Control Center but \"90%\" elsewhere.",
+  "fix": "One formatter (Intl.NumberFormat en-IN) and a unit-aware Metric component."
+ },
+ "C02": {
+  "sev": "M",
+  "cat": "Content",
+  "title": "Severity codes and abbreviations are unexplained",
+  "ev": "COA1/COA2/COA3 appear without a key; Defect-wise shows \"2631C / 516M / 411N\" while Block-wise shows \"657 Crit / 82 Med\".",
+  "fix": "One SeverityChip with full words (\"Critical\") and a legend; reveal the COA code as secondary text."
+ },
+ "C03": {
+  "sev": "M",
+  "cat": "Consistency",
+  "title": "Table header styling is inconsistent",
+  "ev": "Block-wise sortable headers are sentence-case (\"Block\", \"Defects\", \"Health Score\") next to uppercase tracked headers (\"SEVERITY BREAKDOWN\", \"ACTION\").",
+  "fix": "Single TableHead style; mark sortable columns with an icon and aria-sort."
+ },
+ "C04": {
+  "sev": "M",
+  "cat": "Density",
+  "title": "Anomalies rows repeat and over-precise data",
+  "ev": "Block appears in its own column and again in Layout Location. Map location shows 7-decimal lat/long in blue link style; Defect Type wraps to two lines.",
+  "fix": "Drop the duplicate column, show 5 decimals or a map-pin action, widen Defect Type."
+ },
+ "C05": {
+  "sev": "M",
+  "cat": "Charts",
+  "title": "Block-wise chart order is arbitrary",
+  "ev": "Bars run B17, B6, B9, B16, B12, B122\u2026 while the table below is sorted by defect count.",
+  "fix": "Sort the chart the same way as the table (or by block number) and say which."
+ },
+ "C06": {
+  "sev": "M",
+  "cat": "Forms",
+  "title": "Placeholder and option text overflow",
+  "ev": "Panel ID placeholder is cut mid-sentence (\"\u2026ask an admin t\"). Plant option reads \"Blocks 06-122 Solar Plant \u2014 \u2014\" when client is empty. Admin shows \"\u2014 \u00b7 Rajasthan\".",
+  "fix": "Move helper copy below the field; skip empty segments instead of printing em dashes."
+ },
+ "C07": {
+  "sev": "M",
+  "cat": "Components",
+  "title": "Pipeline widget is misaligned and hover-only",
+  "ev": "The \"Ready\" tile is taller than the other five stages; arrows sit below the tiles; details are \"hover a stage\", which does nothing on touch.",
+  "fix": "Use a stepper with equal tiles and tap-to-expand details."
+ },
+ "C08": {
+  "sev": "M",
+  "cat": "Colour",
+  "title": "Action colour does not match action meaning",
+  "ev": "\"Flag Anomaly \u2014 Add to Plant Dashboard\" is a full destructive-red button, and Sign Out is the heaviest black button on Settings.",
+  "fix": "Primary submit uses the brand action colour; Sign Out becomes a secondary/outline button."
+ },
+ "C09": {
+  "sev": "M",
+  "cat": "Accessibility",
+  "title": "Settings: identical \"Edit\" links, thin content",
+  "ev": "Three links named \"Edit\" give screen readers no context; Language duplicates the header EN | \u0939\u093f toggle; Account shows the plant, not the person's name or email.",
+  "fix": "aria-label=\"Edit language\" etc.; show name/email; consolidate language control."
+ },
+ "C10": {
+  "sev": "M",
+  "cat": "Navigation",
+  "title": "Header: truncated plant name, tiny language toggle",
+  "ev": "Plant picker reads \"Blocks 06-122 Solar P\u2026 \u2014 21.9 MW\"; the EN | \u0939\u093f toggle is ~11px with a thin divider and a small tap target.",
+  "fix": "Let the picker grow or tooltip the full name; make the toggle a 44px segmented control."
+ },
+ "C11": {
+  "sev": "M",
+  "cat": "Layout",
+  "title": "Control Center tables wrap labels",
+  "ev": "\"Edit Role\" breaks onto two lines, \"Last Active\" header wraps, and health shows a bare \"90\".",
+  "fix": "whitespace-nowrap on buttons and headers; show units."
+ },
+ "C12": {
+  "sev": "M",
+  "cat": "Forms",
+  "title": "Login: hero crowds the form on mobile; hint is a placeholder",
+  "ev": "At 390px the dark hero occupies ~40% of the screen before the form; the tagline crowds the paragraph. \"Minimum 6 characters\" is a placeholder, so it disappears while typing.",
+  "fix": "Collapse the hero to a logo bar on mobile; render password rules as helper text."
+ },
+ "C13": {
+  "sev": "M",
+  "cat": "Layout",
+  "title": "Services grid leaves an orphan cell",
+  "ev": "Five additional-service cards in a 3-column grid leave an empty slot; \"0 in progress\" is styled amber like a warning.",
+  "fix": "Use 2- or 3-up that divides evenly, or a featured card in the empty cell; reserve amber for real warnings."
+ },
+ "C14": {
+  "sev": "M",
+  "cat": "i18n",
+  "title": "Hindi toggle is offered on pages that do not translate",
+  "ev": "Only 3 screens use the i18n hook and 26 inline lang === \"en\" ternaries remain, so most pages are probably English-only (found in code; not tested in the browser).",
+  "fix": "Move strings to the dictionary or hide the toggle where unsupported."
+ },
+ "C15": {
+  "sev": "M",
+  "cat": "Forms",
+  "title": "Report form: prefilled editable fields and unmarked blanks",
+  "ev": "\"Customer Name\" is prefilled with the plant name; Type/Make/Rating, Modules in Series and Plant COD are blank with no required/optional marker.",
+  "fix": "Group into required vs optional, show completeness, prefill from the plant record."
+ },
+ "C16": {
+  "sev": "M",
+  "cat": "Charts",
+  "title": "Mobile Anomalies: severity donut not visible",
+  "ev": "At 390px the Severity Breakdown card shows the legend but a blank area where the donut should be (visible on the mobile dashboard, so likely a sizing issue here). Verify.",
+  "fix": "Give the chart an explicit aspect ratio / min-height."
+ },
+ "C17": {
+  "sev": "M",
+  "cat": "Tokens",
+  "title": "49 hardcoded hex colours in components",
+  "ev": "49 hex literals in .tsx files bypass the token system and the dark palette.",
+  "fix": "Replace with severity/brand tokens; add a lint rule."
+ },
+ "L01": {
+  "sev": "L",
+  "cat": "Polish",
+  "title": "Footer repeated on every screen, low contrast",
+  "ev": "Footer legal + contact text in #9E9E9E at 11-12px, and it shows even on short pages such as Settings.",
+  "fix": "Darken to the new muted token; hide or compact on app screens."
+ }
+}
